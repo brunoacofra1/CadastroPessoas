@@ -70,12 +70,20 @@ class Conexion:
                 f"|{pessoa['cad_nome']:^15}"
                 f"|{pessoa['cad_altura']:^10}"
                 f"|{pessoa['cad_peso']:^10}|")
-        print(f"Total cadastros: {pessoa['totalcadastros']}")  
+        total = self.total_cadastros()
+        print(f"Total cadastros: {total}") 
+
+    def total_cadastros(self):
+        with self.conn.cursor(pymysql.cursors.DictCursor) as cursor:
+            sql =  "SELECT COUNT(cad_codigo) OVER() AS total from cadastros "
+            cursor.execute(sql)
+            resultado = cursor.fetchone()
+            return resultado['total']   
         
     def ver_pessoas(self):
         try:
             with self.conn.cursor(pymysql.cursors.DictCursor) as cursor:
-                sql = "SELECT *,COUNT(cad_codigo) OVER() AS totalcadastros FROM cadastros"
+                sql = "SELECT * FROM cadastros"
                 cursor.execute(sql)
                 resultado = cursor.fetchall()
                 self.listar(resultado)
