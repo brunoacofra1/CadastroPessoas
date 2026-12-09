@@ -1,5 +1,6 @@
 import conexion 
 import funcoes
+import os
 fun = funcoes
 con = conexion.Conexion()
 con.criar_banco()
@@ -38,12 +39,17 @@ while True:
         altura = fun.verifica_altura(altura)
         con.cadastrar_pessoas(nome,peso,altura)
     elif escolha == 2:
+        fun.limpa_terminal()
         print("/------------------Cadastros------------------------")
         print("")
         print(f"| {'CODIGO':^8} | {'NOME':^13} | {'ALTURA':^8} | {'PESO':^8} |")
         con.ver_pessoas()
         print("")
         print("---------------------------------------------------/")
-        input("Pressione ENTER para voltar ao menu...")
+        print("1 - Editar cadastro")
+        print("2 - Excluir cadastro")
+        print("3 - voltar")
+        print("----------------------------------------------------")
+        acao = input("Digite uma opção").strip()
     else:
         pass

@@ -1,3 +1,4 @@
+import os
 def verifica_nome(nome)-> str:
     while True:
         if nome != "":
@@ -29,3 +30,5 @@ def verifica_altura(altura) -> float:
         except ValueError as e:
             print('[Erro] altura invalida - Digite a altura novamente')   
             altura = input("Digite  altura: ").strip()  
+def limpa_terminal():
+    os.system("cls")

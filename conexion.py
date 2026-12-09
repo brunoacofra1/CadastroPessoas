@@ -35,6 +35,7 @@ class Conexion:
             self.conn.rollback()
             print(f"Erro {e}")
             return False    
+        
     def __criar_tabelas(self) -> bool:
         try:
             with self.conn.cursor() as cursor:
@@ -46,10 +47,12 @@ class Conexion:
             self.conn.rollback()
             print(f"[Erro] {e} não foi possivel realizar a operação")
             return False
+        
     def fechar_conexao(self):
         if self.conn:
             self.conn.close()
             self.conn = None
+
     def cadastrar_pessoas(self,nome,peso,altura)->bool:
         try:
             with self.conn.cursor() as cursor:
@@ -60,6 +63,7 @@ class Conexion:
         except pymysql.Error as e:
             print(f"[Erro] não foi possivel fazer o cadastro {e}")
             return False
+        
     def listar(self,resultado):  
         for pessoa in resultado:
             print(f"|{pessoa['cad_codigo']:^10}"
@@ -67,6 +71,7 @@ class Conexion:
                 f"|{pessoa['cad_altura']:^10}"
                 f"|{pessoa['cad_peso']:^10}|")
         print(f"Total cadastros: {pessoa['totalcadastros']}")  
+        
     def ver_pessoas(self):
         try:
             with self.conn.cursor(pymysql.cursors.DictCursor) as cursor:
