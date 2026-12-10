@@ -51,7 +51,9 @@ while True:
                 delecao = input().strip()
                 delecao = fun.formatar_numero(delecao)
                 if not delecao == None:
-                    con.exclusao(delecao)
+                    if(con.exclusao(delecao)):
+                        print("Exclusão realizada com sucesso")
+                        input("Pressione ENTER...    ")
             elif acao == 3:
                 break        
     else:

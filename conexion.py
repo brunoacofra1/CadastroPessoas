@@ -78,7 +78,14 @@ class Conexion:
             sql =  "SELECT COUNT(cad_codigo) OVER() AS total from cadastros "
             cursor.execute(sql)
             resultado = cursor.fetchone()
-            return resultado['total']   
+            return resultado['total'] 
+          
+    def ultimo_codigo(self):
+        with self.conn.cursor(pymysql.cursors.DictCursor) as cursor:
+            sql = "SELECT MAX(cad_codigo) From cadastros"
+            cursor.execute(sql)
+            resultado = cursor.fetchone()
+            return resultado['MAX(cad_codigo)']
         
     def ver_pessoas(self):
         try:
@@ -90,4 +97,20 @@ class Conexion:
         except pymysql.error as e:
             print(f"[Erro ] não foi possivel, {e}")
             return None
-    
+    def exclusao(self,cod):
+        last = self.ultimo_codigo()
+        if cod >last:
+            print(f"Erro codigo maior do que numero de cadastros{cod} o ultimo é {last}")
+            input("Pressione ENTER....  ")
+            return None
+        
+        try:
+            with self.conn.cursor() as cursor:
+                sql ="DELETE FROM cadastros WHERE cad_codigo = %s"
+                cursor.execute(sql,(cod))
+                self.conn.commit()
+                return True
+        except pymysql.Error as e:
+            print(f'[Erro] não foi possivel,{e}')
+            input('Pressione ENTER')
+            return None
