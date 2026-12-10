@@ -42,7 +42,16 @@ while True:
             acao = input("Digite uma opção: ").strip()
             acao = fun.escolha_usuario(acao)
             if acao == 1:
-                pass
+                print("")
+                print("")
+                print("==================Editar===================")
+                print("Digite qual o codigo do cadastro:")
+                atualiza = input().strip() 
+                atualiza = fun.formatar_numero(atualiza)
+                if not atualiza == None:
+                    if(con.atualizar(atualiza)):
+                        print("Atualizado com sucesso")
+                        input("Pressione ENTER....  ")
             elif acao == 2:
                 print("")
                 print("")
@@ -55,6 +64,6 @@ while True:
                         print("Exclusão realizada com sucesso")
                         input("Pressione ENTER...    ")
             elif acao == 3:
-                break        
+                break  
     else:
         pass

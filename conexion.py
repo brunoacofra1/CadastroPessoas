@@ -97,13 +97,16 @@ class Conexion:
         except pymysql.error as e:
             print(f"[Erro ] não foi possivel, {e}")
             return None
-    def exclusao(self,cod):
+
+    def verifica_codigo(self,cod):
         last = self.ultimo_codigo()
         if cod >last:
             print(f"Erro codigo maior do que numero de cadastros{cod} o ultimo é {last}")
             input("Pressione ENTER....  ")
-            return None
+            return False
         
+    def exclusao(self,cod) -> bool: 
+        self.verifica_codigo(cod)
         try:
             with self.conn.cursor() as cursor:
                 sql ="DELETE FROM cadastros WHERE cad_codigo = %s"
@@ -113,4 +116,14 @@ class Conexion:
         except pymysql.Error as e:
             print(f'[Erro] não foi possivel,{e}')
             input('Pressione ENTER')
-            return None
+            return False
+        
+    def atualizar(self,cod):
+        self.verifica_codigo(cod)
+        try:
+            with self.conn.cursor() as cursor:
+                sql = "UPDATE SET "
+        except pymysql.Error as e:
+            print(f'[Erro] não foi possivel,{e}')
+            input('Pressione ENTER')
+            return False
